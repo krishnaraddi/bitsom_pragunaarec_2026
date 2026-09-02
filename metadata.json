@@ -1,0 +1,6 @@
+{
+  "name": "Cloud Run AI Pipeline Architect",
+  "description": "Production-ready enterprise architecture and interactive pipeline integrating Automated Quantity Takeoffs, Predictive Analytics, and Contract Intelligence on Google Cloud Run.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
