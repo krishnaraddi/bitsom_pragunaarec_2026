@@ -10,7 +10,7 @@ It integrates three modules:
 ---
 
 ## 🧩 Architecture Diagram
-![Architecture Diagram](docs/architecture.png)
+![Architecture Diagram](architecture.png)
 
 **Flow:**
 - **Data Sources:** CAD/PDF blueprints, project records, contracts  
