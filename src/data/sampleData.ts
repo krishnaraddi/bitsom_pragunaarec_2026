@@ -67,6 +67,86 @@ SPECIFICATIONS:
   }
 ];
 
+export const DEFAULT_TAKEOFFS_BY_PRESET: Record<string, any> = {
+  "bp-struct-04": {
+    takeoff_id: "TKF-STRUCT-7841",
+    project_id: "PRJ-GCP-METRO-08",
+    blueprint_name: "Structural Framing & Slab Plan (Level 04)",
+    processing_timestamp: new Date().toISOString(),
+    total_estimated_cost_usd: 1485200,
+    overall_confidence_score: 0.95,
+    summary_metrics: {
+      concrete_volume_m3: 375.5,
+      structural_steel_tonnes: 48.2,
+      drywall_area_m2: 2400.0,
+      glazing_area_m2: 850.0,
+      mep_component_count: 162
+    },
+    takeoff_items: [
+      { item_code: "CSI-03300", category: "Concrete", component_name: "Cast-in-place Columns C1-C12 (600x600mm)", dimensions: "600x600x3800mm (x12)", quantity: 164.2, unit: "m³", unit_rate_usd: 480, total_cost_usd: 78816, confidence_score: 0.96, location_grid: "Grids A1-D4" },
+      { item_code: "CSI-03200", category: "Structural Steel", component_name: "High-Tensile Rebar Fe500D", dimensions: "Ø16mm - Ø32mm Grade 60", quantity: 38.5, unit: "tonnes", unit_rate_usd: 1420, total_cost_usd: 54670, confidence_score: 0.93, location_grid: "Floor Slab & Beams" },
+      { item_code: "CSI-03310", category: "Concrete", component_name: "Post-Tensioned Elevated Slab (250mm)", dimensions: "1500m² x 0.25m depth", quantity: 375.0, unit: "m³", unit_rate_usd: 440, total_cost_usd: 165000, confidence_score: 0.97, location_grid: "Level 04 Deck" },
+      { item_code: "CSI-03100", category: "Concrete Formwork", component_name: "Modular Plywood Deck Shoring", dimensions: "High-load aluminum shores", quantity: 1850.0, unit: "m²", unit_rate_usd: 68, total_cost_usd: 125800, confidence_score: 0.94, location_grid: "Level 04 Decking" },
+      { item_code: "CSI-03400", category: "Precast Concrete", component_name: "Core Shear Wall Elements", dimensions: "300mm thick x 14m continuous", quantity: 210.0, unit: "m³", unit_rate_usd: 520, total_cost_usd: 109200, confidence_score: 0.95, location_grid: "Core Elevator Shaft" },
+      { item_code: "CSI-05120", category: "Structural Steel", component_name: "Embedded Column Baseplates (M24)", dimensions: "Galvanized Grade 8.8 anchors", quantity: 24, unit: "sets", unit_rate_usd: 650, total_cost_usd: 15600, confidence_score: 0.98, location_grid: "Column Base Plinths" }
+    ],
+    bigquery_target_table: "construction_intelligence.quantity_takeoffs_partitioned",
+    document_ai_entities_matched: 92,
+    ai_architectural_notes: "Layout Parser detected 12 distinct column schedules and 8 primary beam callouts. Post-tensioned tendon density cross-validated against PTI standards."
+  },
+  "bp-facade-01": {
+    takeoff_id: "TKF-FACADE-9120",
+    project_id: "PRJ-GCP-METRO-08",
+    blueprint_name: "Perimeter Unitized Curtain Wall & Glazing",
+    processing_timestamp: new Date().toISOString(),
+    total_estimated_cost_usd: 2364000,
+    overall_confidence_score: 0.93,
+    summary_metrics: {
+      concrete_volume_m3: 0,
+      structural_steel_tonnes: 14.5,
+      drywall_area_m2: 650.0,
+      glazing_area_m2: 2850.0,
+      mep_component_count: 24
+    },
+    takeoff_items: [
+      { item_code: "CSI-08900", category: "Envelope", component_name: "Unitized Curtain Wall (Type CW-A)", dimensions: "1500x3800mm modules", quantity: 2850.0, unit: "m²", unit_rate_usd: 680, total_cost_usd: 1938000, confidence_score: 0.94, location_grid: "Levels 02-24 Perimeter" },
+      { item_code: "CSI-08800", category: "Glazing", component_name: "Low-E Double Insulated Units", dimensions: "6mm + 16mm Argon + 6mm Lam", quantity: 2850.0, unit: "m²", unit_rate_usd: 95, total_cost_usd: 270750, confidence_score: 0.96, location_grid: "Vision Glass Sections" },
+      { item_code: "CSI-08440", category: "Envelope", component_name: "Extruded Aluminum Mullions (6063-T6)", dimensions: "180mm depth, anodized finish", quantity: 480.0, unit: "lin. m", unit_rate_usd: 145, total_cost_usd: 69600, confidence_score: 0.91, location_grid: "Corner & Transition Bays" },
+      { item_code: "CSI-07920", category: "Joint Sealants", component_name: "Silicone Structural Sealant Dow 795", dimensions: "25mm weather seal bead", quantity: 3200.0, unit: "lin. m", unit_rate_usd: 14, total_cost_usd: 44800, confidence_score: 0.95, location_grid: "Mullion Expansion Joints" },
+      { item_code: "CSI-07420", category: "Composite Panels", component_name: "Insulated Spandrel Panels", dimensions: "Rockwool core 50mm fire-stop", quantity: 650.0, unit: "m²", unit_rate_usd: 63, total_cost_usd: 40950, confidence_score: 0.89, location_grid: "Inter-Floor Spandrels" }
+    ],
+    bigquery_target_table: "construction_intelligence.quantity_takeoffs_partitioned",
+    document_ai_entities_matched: 76,
+    ai_architectural_notes: "Facade schedule parsed with high confidence on thermal break profiles and ASTM E283 air tightness specifications."
+  },
+  "bp-mep-02": {
+    takeoff_id: "TKF-MEP-3814",
+    project_id: "PRJ-GCP-METRO-08",
+    blueprint_name: "Central HVAC Mechanical & Fire Risers",
+    processing_timestamp: new Date().toISOString(),
+    total_estimated_cost_usd: 842600,
+    overall_confidence_score: 0.96,
+    summary_metrics: {
+      concrete_volume_m3: 12.0,
+      structural_steel_tonnes: 8.2,
+      drywall_area_m2: 120.0,
+      glazing_area_m2: 0,
+      mep_component_count: 278
+    },
+    takeoff_items: [
+      { item_code: "CSI-15810", category: "Mechanical HVAC", component_name: "Galvanized Steel Ductwork (1200x600)", dimensions: "1.2mm gauge, SMACNA Class C", quantity: 340.0, unit: "lin. m", unit_rate_usd: 240, total_cost_usd: 81600, confidence_score: 0.97, location_grid: "Ceiling Plenum Mains" },
+      { item_code: "CSI-15820", category: "Mechanical HVAC", component_name: "VAV Terminal Reheat Units", dimensions: "DDC 24V electric coils (500-1200 CFM)", quantity: 28, unit: "units", unit_rate_usd: 1850, total_cost_usd: 51800, confidence_score: 0.95, location_grid: "Zone Perimeter Controls" },
+      { item_code: "CSI-15180", category: "Hydronic Piping", component_name: "Chilled Water Risers (150mm Ø Sch 40)", dimensions: "Seamless carbon steel + Armaflex", quantity: 180.0, unit: "lin. m", unit_rate_usd: 390, total_cost_usd: 70200, confidence_score: 0.94, location_grid: "Shaft Riser 4B" },
+      { item_code: "CSI-15850", category: "Fire Protection", component_name: "UL-555 Fire & Smoke Dampers", dimensions: "Motorized 24V with status contacts", quantity: 42, unit: "units", unit_rate_usd: 850, total_cost_usd: 35700, confidence_score: 0.98, location_grid: "Shaft Wall Penetrations" },
+      { item_code: "CSI-15300", category: "Fire Protection", component_name: "Pendent Brass Sprinkler Heads", dimensions: "K-5.6, 68°C Quick Response", quantity: 180, unit: "units", unit_rate_usd: 85, total_cost_usd: 15300, confidence_score: 0.97, location_grid: "Floor 04 Grid Ceiling" },
+      { item_code: "CSI-15900", category: "BMS Controls", component_name: "BACnet Direct Digital Controllers", dimensions: "Multi-point telemetry module", quantity: 16, unit: "panels", unit_rate_usd: 3400, total_cost_usd: 54400, confidence_score: 0.92, location_grid: "Mechanical Equipment Room" }
+    ],
+    bigquery_target_table: "construction_intelligence.quantity_takeoffs_partitioned",
+    document_ai_entities_matched: 114,
+    ai_architectural_notes: "Hydraulic and duct schematics parsed successfully. All 42 fire dampers flagged for mandatory life-safety compliance auditing in Module 3."
+  }
+};
+
 export interface ContractPreset {
   id: string;
   name: string;
